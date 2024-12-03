@@ -3,6 +3,7 @@ module github.com/abiriadev/ensure-push
 go 1.26
 
 require (
+	github.com/abiriadev/iris v0.0.0-20231201061230-0ac6d2ba75dd
 	github.com/go-git/go-git/v5 v5.19.1
 	github.com/spf13/cobra v1.8.1
 	golang.org/x/term v0.44.0

@@ -7,6 +7,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/abiriadev/iris"
 	"golang.org/x/term"
 )
 
@@ -113,7 +114,7 @@ func renderTable(w io.Writer, statuses []Status, opts ReportOptions) error {
 // statusLabel renders a repo's categories as a comma-separated, optionally colored label.
 func statusLabel(s Status, color bool) string {
 	if s.Err != nil {
-		return colorize("error", colorRed, color)
+		return colorize("error", iris.RedFg, color)
 	}
 	cats := s.Categories()
 	parts := make([]string, len(cats))
@@ -132,22 +133,15 @@ func branchLabel(b BranchStatus) string {
 	}
 }
 
-// ANSI color codes.
-const (
-	colorReset  = "\033[0m"
-	colorRed    = "\033[31m"
-	colorYellow = "\033[33m"
-	colorGreen  = "\033[32m"
-)
-
+// color it by matching category
 func categoryColor(c Category) string {
 	switch c {
 	case CatNoRemote, CatDiverged:
-		return colorRed
+		return iris.RedFg
 	case CatUnpushed, CatNoUpstream, CatBehind, CatDirty:
-		return colorYellow
+		return iris.YellowFg
 	case CatClean:
-		return colorGreen
+		return iris.GreenFg
 	default:
 		return ""
 	}
@@ -157,7 +151,7 @@ func colorize(s, code string, enabled bool) string {
 	if !enabled || code == "" {
 		return s
 	}
-	return code + s + colorReset
+	return code + s + iris.Reset
 }
 
 // colorAllowed reports whether ANSI color should be emitted to w: only when w
