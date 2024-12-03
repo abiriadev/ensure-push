@@ -21,7 +21,7 @@
           src = ./.;
           # No runtime dependencies.
           # Recompute after changing dependencies.
-          vendorHash = "sha256-wTYEVaDJaWcXSiGtxZ7rFZoPgWJFCA3ButxzMweMCqI=";
+          vendorHash = "sha256-WOpeGLNsaf2nl7RyfNja5K801k0vnD4dEjejN6QKN8s=";
           ldflags = [
             "-s"
             "-w"
@@ -29,8 +29,8 @@
             "github.com/abiriadev/ensure-push/internal/ensurepush.version=${version}"
           ];
           meta = {
-            description = "Find git repositories that are unpushed or have no remote";
             mainProgram = "ensure-push";
+            description = "Find out and report all the dirty repositories";
           };
         };
       in
@@ -45,6 +45,10 @@
             gotools
             gofumpt
             golangci-lint
+
+            # for prettier
+            pnpm
+            nodejs
           ];
         };
       }

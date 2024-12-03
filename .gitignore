@@ -7,3 +7,4 @@ ignored
 dist
 result
 *.log
+node_modules
