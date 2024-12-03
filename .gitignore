@@ -1,0 +1,9 @@
+.direnv
+ignored
+.idea
+*.db
+.env
+.env.*
+dist
+result
+*.log
